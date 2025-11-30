@@ -1,0 +1,511 @@
+/* ===== CLICKABLE BOXES SECTION ===== */
+.clickable-boxes {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 60px 20px;
+}
+
+.box {
+  width: 250px;
+  height: 400px;
+  background-color: #f9f9f9;
+  gap: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.box:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+}
+
+.box-content {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.box-content img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.box-content p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: black;
+  text-align: center;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: white;
+  padding: 10px 0;
+  margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .box {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .box {
+    width: 180px;
+    height: 180px;
+  }
+
+  .box-content p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .clickable-boxes {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .box {
+    width: 90%;
+    height: 220px;
+  }
+}
+
+/* ===== Programming Section ===== */
+.programming-section {
+  width: 100%;
+  min-height: 100vh;
+  padding: 60px 20px;
+  color: #fff;
+  text-align: center;
+}
+
+.programming-section h2 {
+  font-family: 'Croissant One', cursive;
+  font-size: 3rem;
+  margin-bottom: 50px;
+}
+
+/* Skills container: grid 3 per row */
+.skills-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  justify-items: center;
+}
+
+/* Individual Skill Box */
+.skill-box {
+  background-color: #BE3144;
+  border-radius: 20px;
+  width: 300px;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.skill-box:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* Icons inside boxes */
+.skill-box i {
+  font-size: 60px;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+/* Skill name */
+.skill-box p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+/* Percentage bar container */
+.skill-percent {
+  width: 70%;
+  height: 20px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+/* Fill inside percentage bar */
+.skill-fill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #FFD700, #FF3F6C);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  border-radius: 10px;
+  transition: width 2s ease-in-out;
+}
+
+/* Hover effect for progress bar (optional) */
+.skill-box:hover .skill-fill {
+  filter: brightness(1.1);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .skills-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .skill-box {
+    width: 180px;
+    height: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .skills-container {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-box {
+    width: 90%;
+    max-width: 220px;
+  }
+
+  .programming-section h2 {
+    font-size: 2.2rem;
+  }
+}
+
+/* ===== TOOLS SECTION ===== */
+.tools-section {
+    width: 100%;
+    min-height: 100vh;
+    padding: 60px 20px;
+    text-align: center;
+    color: #fff;
+}
+
+.tools-section h2 {
+    font-family: 'Croissant One', cursive;
+    font-size: 3rem;
+    margin-bottom: 50px;
+}
+
+/* Container for tool boxes */
+.tools-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 boxes per row */
+    gap: 30px;
+    justify-items: center;
+}
+
+/* Individual Tool Box */
+.tool-box {
+    background-color: white;
+    border-radius: 20px;
+    width: 400px;
+    max-width: 300px; /* ensures uniform size */
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 15px;
+    box-sizing: border-box;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    cursor: pointer;
+}
+
+
+.tool-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* Icon inside the box */
+.tool-box i {
+    font-size: 60px;
+    margin-bottom: 20px;
+    color: #09122C; /* or white */
+}
+
+/* Description text */
+.tool-desc {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    margin-bottom: auto; /* pushes the name bar to the bottom */
+    color: black;
+    text-align: center;
+}
+
+/* Name bar at bottom */
+.tool-name {
+    background-color: #E17564;
+    color: #fff;
+    width: 100%;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    padding: 10px 0;
+    border-radius: 15px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .tool-box {
+        width: 220px;
+        min-height: 260px;
+    }
+
+    .tools-section h2 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .tools-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .tool-box {
+        width: 90%;
+        max-width: 300px;
+    }
+}
+
+/* Design Section */
+.design-section {
+    width: 100%;
+    min-height: 100vh;
+    padding: 60px 20px;
+    text-align: center;
+    color: #fff;
+}
+
+.design-section h2 {
+    font-family: 'Croissant One', cursive;
+    font-size: 3rem;
+    margin-bottom: 50px;
+}
+
+/* Design Boxes Container */
+.design-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 boxes per row */
+    gap: 30px;
+    justify-items: center;
+}
+
+/* Individual Box */
+.design-box {
+    background-color: #872341;
+    border-radius: 20px;
+    width: 350px;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.5s ease, box-shadow 0.5s ease, background-color 0.3s ease;
+    animation: float-box 4s ease-in-out infinite;
+}
+
+/* Hover effects */
+.design-box:hover {
+    transform: translateY(-15px) scale(1.05) rotate(-2deg);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    background-color: #E17564;
+}
+
+/* Icon inside the box */
+.design-icon {
+    font-size: 50px;
+    margin-bottom: 15px;
+    color: #fff;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.design-box:hover .design-icon {
+    transform: scale(1.2) rotate(-5deg);
+    color: #872341;
+}
+
+/* Description text */
+.design-desc {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.2rem;
+    color: #fff;
+    text-align: center;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.design-box:hover .design-desc {
+    transform: scale(1.1) rotate(-1deg);
+    color: #09122C;
+    font-weight: bolder;
+}
+
+/* Floating animation */
+@keyframes float-box {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .design-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .design-box {
+        width: 200px;
+        height: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .design-container {
+        grid-template-columns: 1fr;
+    }
+    .design-box {
+        width: 90%;
+        max-width: 300px;
+        height: 200px;
+    }
+}
+
+/* ===== PROFESSION SECTION ===== */
+.profession-section {
+    width: 100%;
+    min-height: 100vh;
+    padding: 60px 20px;
+    text-align: center;
+    color: #fff;
+}
+
+.profession-section h2 {
+    font-family: 'Croissant One', cursive;
+    font-size: 3rem;
+    margin-bottom: 50px;
+}
+
+/* Container for profession boxes */
+.profession-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 boxes per row */
+    gap: 30px;
+    justify-items: center;
+}
+
+/* Individual profession box */
+.profession-box {
+    background-color: #BE3144;
+    border-radius: 20px;
+    width: 400px;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.5s ease, box-shadow 0.5s ease, background-color 0.3s ease;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Hover effects */
+.profession-box:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    background-color: #E17564;
+}
+
+/* Icon inside box */
+.profession-icon {
+    font-size: 50px;
+    color: #fff;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease, color 0.3s ease;
+    position: relative;
+    animation: floatIcon 3s ease-in-out infinite; /* floating animation */
+}
+
+/* Hover effect on icon */
+.profession-box:hover .profession-icon {
+    transform: scale(1.2) rotate(-5deg);
+    color: #09122C;
+}
+
+/* Floating animation keyframes */
+@keyframes floatIcon {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+
+/* Description text at bottom */
+.profession-desc {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    text-align: center;
+    color: #000;
+    background-color: #fff;
+    padding: 10px 15px;
+    border-radius: 15px; /* rounded only bottom corners */
+    width: 100%;
+    
+    bottom: 0;
+    left: 0;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.profession-box:hover .profession-desc {
+    transform: scale(1.05);
+    background-color: #09122C;
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .profession-container {
+        grid-template-columns: 1fr; /* 1 box per row */
+    }
+    .profession-box {
+        width: 90%;
+        max-width: 400px;
+        height: 220px;
+    }
+}

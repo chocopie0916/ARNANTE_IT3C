@@ -1,0 +1,343 @@
+/* Hero Section: full screen rectangle */
+.hero-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 80vw;
+    height: 100vh;
+    padding: 20px;
+    background-color: #BE3144;
+    box-sizing: border-box;
+    flex-wrap: wrap; /* stack on smaller screens */
+    margin-top: 30px;
+}
+
+/* Text on the left */
+.hero-text {
+    margin-left: 40px;
+    flex: 1;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* Aside image on the right */
+.hero-image {
+    flex: 2;                /* takes more space than text */
+    display: flex;
+    justify-content: flex-end; /* push image to right */
+}
+
+.hero-image img {
+    width: 600px;           /* large image */
+    max-width: 100%;         /* responsive scaling */
+    height: auto;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .hero-image img {
+        width: 700px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        flex-direction: column-reverse; /* image below text */
+        align-items: center;
+        text-align: center;
+    }
+
+    .hero-image img {
+        width: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-image img {
+        width: 250px;
+    }
+
+    .hero-text h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero-text p {
+        font-size: 0.9rem;
+    }
+}
+
+/* ===== INTERESTS SECTION ===== */
+.interests-section {
+    width: 100%;
+    min-height: 100vh; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 20px;
+    overflow: hidden;
+    margin-top: -50px;
+}
+
+/* Section Title */
+.interests-section h2 {
+    font-family: 'Croissant One', cursive;
+    font-size: 3rem;
+    color: #fff;
+    margin-bottom: 50px;
+    text-align: justify;
+}
+
+/* Container for the boxes */
+.interests-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 60px;
+    max-width: 1200px;
+    width: 100%;
+    margin-top: 50px;
+}
+
+/* Each Interest Box */
+.interest-box {
+    position: relative;
+    background-color: #872341;
+    border-radius: 20px;
+    width: 300px;
+    height: 330px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end; /* pushes text div to bottom */
+    overflow: visible;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.interest-box:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Floating image */
+.inner-box {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.inner-box img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 50%;
+    position: absolute;
+    top: -350px; /* makes it overlap outside the box */
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Floating animation keyframes */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Text div at the bottom */
+.interest-text {
+    width: 100%;
+    text-align: center;
+    background: white;
+    padding: 10px 0;
+    border-radius: 15px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.interest-text h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: black;
+    margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .interests-section h2 {
+        font-size: 2.5rem;
+    }
+
+    .interest-box {
+        width: 280px;
+        height: 320px;
+    }
+
+    .inner-box img {
+        width: 150px;
+        height: 150px;
+        top: -75px;
+    }
+}
+
+@media (max-width: 768px) {
+    .interests-section {
+        padding: 40px 10px;
+    }
+
+    .interest-box {
+        width: 90%;
+        max-width: 320px;
+    }
+}
+
+/* ===== GALLERY SECTION ===== */
+.gallery-section {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 60px 20px;
+    overflow-y: auto; /* allow scrolling if needed */
+}
+
+/* Section Title */
+.gallery-section h2 {
+    font-family: 'Croissant One', cursive;
+    font-size: 3rem;
+    color: #fff;
+    margin-bottom: 40px;
+    text-align: justify;
+}
+
+/* Gallery Grid */
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* 3 per row on large screens */
+    gap: 25px;
+    width: 100%;
+    max-width: 1200px;
+    padding-bottom: 30px;
+}
+
+/* Each Image Box */
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Gallery Images */
+.gallery-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+/* Hover effect — simple zoom only */
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Scrollbar styling */
+.gallery-section::-webkit-scrollbar {
+    width: 10px;
+}
+
+.gallery-section::-webkit-scrollbar-thumb {
+    background: #BE3144;
+    border-radius: 10px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 992px) {
+    .gallery-item img {
+        height: 220px;
+    }
+}
+
+@media (max-width: 768px) {
+    .gallery-item img {
+        height: 200px;
+    }
+
+    .gallery-section h2 {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery-item img {
+        height: 180px;
+    }
+}
+/* Modal Background */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    padding-top: 50px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.9);
+}
+
+/* Modal Image */
+.modal-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 90%;
+    width: auto;
+    height: auto;
+    object-fit: contain; /* ⚡ prevents stretching */
+    border-radius: 10px;
+}
+
+
+/* Close Button */
+.close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    font-size: 40px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+}
+
+/* Hover effect on gallery images */
+.gallery-item img {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.05);
+}
+

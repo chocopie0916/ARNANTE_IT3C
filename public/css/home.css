@@ -1,0 +1,206 @@
+/* home.css */
+
+/* Make container-fluid full width */
+.container-fluid {
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Welcome Section */
+.welcome-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+    margin-top: -70px; /* adjust as needed */
+    
+    padding: 60px 40px;
+    gap: 60px;
+    flex-wrap: wrap; /* makes it responsive */
+    width: auto;
+    width: 100%;
+}
+
+/* Text Section (Left Side) */
+.text-section {
+    flex: 1;
+    text-align: left;
+    margin-left: 70px;
+    margin-top: 10px;
+}
+
+.welcome-section h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.welcome-section p {
+    font-size: 1.2rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* Image Section (Right Side) */
+.image-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: -10px; /* keeps your spacing from text */
+    margin-top: 20px;
+}
+
+/* Styled Profile Image */
+.welcome-section img {
+    max-width: 80%;
+    height: auto;
+    border-radius: 20px;               /* rounded corners */
+    border: 5px solid #fff;            /* white border */
+    background-color: #872341;         /* background behind image */
+    padding: 10px;                      /* space between image and border */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4); /* shadow for depth */
+    margin-top: 10px;
+    transition: transform 0.3s, box-shadow 0.3s; /* smooth hover */
+}
+
+/* Hover effect */
+.welcome-section img:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .welcome-section img {
+        max-width: 250px;
+        padding: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome-section img {
+        max-width: 180px;
+        padding: 6px;
+    }
+}
+
+
+/* Buttons */
+.btn-group {
+    display: flex;
+    justify-content: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+/* Primary and Secondary Buttons */
+.btn-primary-custom, .btn-secondary-custom {
+    display: inline-block;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    font-weight: 500;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+    text-align: center;
+    min-width: 120px;
+    max-width: 180px;
+    background-color: #872341;
+    color: #fff;
+}
+
+/* Hover effects for both buttons */
+.btn-primary-custom:hover, .btn-secondary-custom:hover {
+    background-color: #ff3f6c;
+    transform: translateY(-3px);
+}
+
+/* --- MEDIA QUERIES FOR RESPONSIVENESS --- */
+
+/* For tablets and smaller screens */
+@media (max-width: 992px) {
+    .welcome-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    .text-section {
+        text-align: center;
+    }
+
+    .welcome-section img {
+        width: 250px;
+        margin-bottom: 30px;
+    }
+
+    .welcome-section h2 {
+        font-size: 2rem;
+    }
+
+    .welcome-section p {
+        font-size: 1rem;
+    }
+
+    .welcome-section .btn-group {
+        justify-content: center;
+    }
+}
+
+/* For mobile screens */
+@media (max-width: 480px) {
+    .welcome-section {
+        gap: 20px;
+    }
+
+    .welcome-section img {
+        width: 180px;
+        margin-bottom: 20px;
+    }
+
+    .welcome-section h2 {
+        font-size: 1.5rem;
+    }
+
+    .welcome-section p {
+        font-size: 0.9rem;
+    }
+
+    .btn-primary-custom, .btn-secondary-custom {
+        width: 100%;
+        max-width: 160px;
+        padding: 8px 10px;
+    }
+
+    .welcome-section .btn-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+.social-links {
+    margin: 15px 0;
+}
+
+.social-links a {
+    margin-right: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    color: white;
+    font-size: 18px;
+}
+
+.social-links a i {
+    margin-right: 6px;
+    font-size: 20px;
+}
+
+.social-links a:hover {
+    color: darkgrey;
+}
+
